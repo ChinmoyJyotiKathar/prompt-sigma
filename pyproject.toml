@@ -1,0 +1,18 @@
+[project]
+name = "prompt-sigma"
+version = "0.1.0"
+description = "LLM Evaluation & Prompt-Regression Platform"
+authors = [{ name = "Chinmoy", email = "chinmoyjyotikathar@gmail.com" }]
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.22.0",
+    "streamlit>=1.30.0",
+    "tenacity>=8.2.0"
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
