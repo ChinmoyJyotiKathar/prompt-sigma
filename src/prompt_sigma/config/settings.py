@@ -20,8 +20,8 @@ class EvaluationThresholds(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="EVAL_", env_file=".env", extra="ignore")
 
 class JudgeConfig(BaseSettings):
-    provider_name: str = "ollama"  # or 'openai', 'anthropic'
-    model_name: str = "llama3"
+    provider_name: str = "groq"  # or 'openai', 'anthropic', 'ollama'
+    model_name: str = "llama3-70b-8192"
     temperature: float = 0.0
     
     model_config = SettingsConfigDict(env_prefix="JUDGE_", env_file=".env", extra="ignore")
