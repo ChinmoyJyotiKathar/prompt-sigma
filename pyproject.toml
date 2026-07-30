@@ -10,7 +10,8 @@ dependencies = [
     "fastapi>=0.100.0",
     "uvicorn>=0.22.0",
     "streamlit>=1.30.0",
-    "tenacity>=8.2.0"
+    "tenacity>=8.2.0",
+    "httpx>=0.25.0"
 ]
 
 [build-system]
