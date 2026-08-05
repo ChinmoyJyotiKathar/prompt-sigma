@@ -5,11 +5,14 @@ def get_judge_provider() -> JudgeLLMProtocol:
     """Lazily load and return the configured Judge LLM Provider."""
     if settings.judge.provider_name == "ollama":
         # Lazy import
-        from prompt_sigma.providers.ollama_judge import OllamaJudgeProvider
+        from prompt_sigma.providers.llm_judge import OllamaJudgeProvider
         return OllamaJudgeProvider(model_name=settings.judge.model_name, temperature=settings.judge.temperature)
     elif settings.judge.provider_name == "openai":
-        from prompt_sigma.providers.openai_judge import OpenAIJudgeProvider
+        from prompt_sigma.providers.llm_judge import OpenAIJudgeProvider
         return OpenAIJudgeProvider(model_name=settings.judge.model_name, temperature=settings.judge.temperature)
+    elif settings.judge.provider_name == "groq":
+        from prompt_sigma.providers.llm_judge import GroqJudgeProvider
+        return GroqJudgeProvider(model_name=settings.judge.model_name, temperature=settings.judge.temperature)
     else:
         raise ValueError(f"Unknown judge provider: {settings.judge.provider_name}")
 
